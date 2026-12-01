@@ -31,7 +31,7 @@ src/
   static/          copied into the site as-is
     css/site.css   all styling (brand colours are at the top)
     js/site.js     phone menu, gallery viewer, contact form
-    img/           logo, photos, partner logos, icons
+    img/           logo, photos, partner logos, icons (major supporters' logos are in img/supporters/)
 build.py           turns src/ into site/
 site/              the finished website: this is what you upload (rebuilt every time, so don't edit it)
 docker-compose.yml, nginx-dev.conf   the local web server
@@ -43,6 +43,7 @@ archive/wordpress/ the earlier WordPress update guides, kept for reference
 - **Change text on a page:** edit `src/pages/<page>.html`. The comment at the top sets the browser-tab title and the description search engines show.
 - **Change the menu or footer:** edit `src/layout.html`. The menu order lives in `NAV` at the top of `build.py`.
 - **Add gallery photos:** put the originals (JPG, PNG or iPhone HEIC, any size) in `photos-incoming/` and run `python add_photos.py`. It fixes sideways photos, saves a web-sized copy and a square thumbnail, adds each photo to the end of `src/gallery.json`, and moves the originals to `photos-incoming/done/`. Then open `src/gallery.json` and replace each `DESCRIBE THIS PHOTO` with a short description of what's in the picture; screen readers read it aloud to blind visitors, and the build warns about any you've missed. To reorder photos, move their lines in `gallery.json`; to remove one, delete its line.
+- **Add or change a major supporter:** get their permission to use their name, logo and link first. Keep the original logo in `logos-donors/` (it stays on this PC and isn't uploaded to GitHub). Save a web-ready PNG, with a transparent background and the empty margins trimmed off, in `src/static/img/supporters/`. Then update **both** places: the cards under "Thank You to Our Major Supporters" in `src/pages/donate.html` (copy an existing `<li>` and change the link, image file, `width`/`height` and name), and the "With special thanks" line in `src/pages/index.html`. Logos are sized and centred automatically. Keep the name in the card even though the logo hides it, because screen readers read it aloud.
 - **Update the "dogs paired" and CARES figures:** they appear in `src/pages/index.html`, `src/pages/donate.html` and `src/pages/faq.html`.
 
 ## Settings (`src/site.json`)
