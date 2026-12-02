@@ -92,6 +92,13 @@ nav .donate a:hover, nav .donate a[aria-current="page"] { background: var(--red-
 .covered > :last-child { margin-bottom: 0; }
 @media (max-width: 960px) { .steps, .steps.three { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .steps, .steps.three, .steps.two { grid-template-columns: 1fr; } }
+/* Donate button + "scan with your phone" QR card. The card is hidden on phones (you can't scan your own screen) but shown when printed. */
+.donate-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; }
+.qr-card { display: flex; align-items: center; gap: 20px; margin: 0; padding: 14px 24px 14px 14px; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; max-width: 470px; }
+.qr-card img { flex: none; width: 140px; height: 140px; border-radius: 6px; }
+.qr-card figcaption { font-size: 15px; line-height: 1.5; }
+@media (max-width: 760px) { .qr-card { display: none; } }
+@media print { .qr-card { display: flex; } }
 
 /* teams */
 .teams { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
